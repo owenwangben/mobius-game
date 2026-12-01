@@ -270,7 +270,7 @@ func _build_menu() -> void:
 	var o := _overlay()
 	_menu = o[0]
 	var box: VBoxContainer = o[1]
-	var title := _label("23:17", 72, UiTheme.AMBER)
+	var title := _label("Mobius", 72, UiTheme.AMBER)
 	box.add_child(title)
 	var rule := ColorRect.new()
 	rule.color = Color(UiTheme.AMBER, 0.6)

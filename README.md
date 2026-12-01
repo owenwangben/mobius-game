@@ -1,4 +1,4 @@
-# 23:17 — 第一人稱 3D 時間循環懸疑解謎原型
+# Mobius — 第一人稱 3D 時間循環懸疑解謎原型
 
 Godot 4.7.2 + GDScript。所有工具放在 `tools\`（Godot、JDK 17、Android SDK），不改系統設定。
 Godot 匯出範本裝在 `%APPDATA%\Godot\export_templates\4.7.2.stable\`（Godot 標準位置，約 1.2 GB）。
@@ -215,7 +215,7 @@ tools\godot\Godot_v4.7.2-stable_win64_console.exe --path . -s res://tests/screen
 - 存檔 `scripts/core/save_game.gd`（autoload `SaveGame`，檔案 `user://save.json`）：只存永久的知識（線索、NPC 說過的話、輪數、靈敏度、字幕開關）。每輪開頭、暫停、切到背景、關閉時自動存；通關後刪除。主選單的「繼續」會回到存檔那一輪的 23:14，世界重置（和每輪重置一樣）。檔案損壞、版本不符或有不認識的線索就當作沒有存檔，不會當掉。
 - 背景暫停：`input_controller.gd` 的 `pause_if_playing()`，在 App 進背景（Android）或視窗失去焦點（Windows）時把遊戲切到暫停，並停掉語音。聊天與閱讀面板也算在內。
 - 字幕：`Sfx.subtitle` 訊號；NPC 台詞與車站廣播都會在畫面下方顯示（廣播標「【廣播】」），即使裝置沒有中文語音也看得到；暫停選單可關閉。
-- Windows 單檔 exe：`dist/windows/23-17.exe`（約 154 MB，內嵌資源，免安裝）。重新匯出：`tools\godot\Godot_v4.7.2-stable_win64_console.exe --headless --path . --export-release "Windows Desktop" dist/windows/23-17.exe`。LLM 版仍要設環境變數，單獨雙擊 exe 是離線規則。
+- Windows 單檔 exe：`dist/windows/23-17.exe`（2026-12-01 起匯出名稱改為 `Mobius.exe`）（約 154 MB，內嵌資源，免安裝）。重新匯出：`tools\godot\Godot_v4.7.2-stable_win64_console.exe --headless --path . --export-release "Windows Desktop" dist/windows/Mobius.exe`。LLM 版仍要設環境變數，單獨雙擊 exe 是離線規則。
 - APK 更新為 `dist/23-17_v0.2.0.apk`（71,408,900 bytes，驗簽 v2、v3 通過）。
 - 測試 402 項通過（新增存檔、損壞檔案、背景暫停、字幕共 17 項）。
 - 沒做到／沒驗證：新版 arm64 APK 沒有在實體手機或模擬器執行（目前沒有開著的模擬器）；背景暫停在 Android 上只靠系統通知，沒有實機驗證；Windows exe 只確認能無錯誤啟動並退出，沒有人操作過；手機連 LLM 的後端代理是期末項目，沒有做。
