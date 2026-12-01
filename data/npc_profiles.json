@@ -1,0 +1,329 @@
+{
+  "npcs": [
+    {
+      "id": "guard",
+      "name": "老吳",
+      "role": "夜班警衛",
+      "background": "在夜班待了十一年。只想保住工作，不想跟主管起衝突。主管交代過一些事，他照辦，但從不問為什麼。",
+      "personality": [
+        "謹慎",
+        "話少",
+        "被追問時會防衛"
+      ],
+      "knows": [
+        {
+          "fact": "F_GUARD_IDENTITY",
+          "stance": "truth",
+          "truth_line": "我是老吳，這裡的夜班警衛，值夜班十一年了。"
+        },
+        {
+          "fact": "F_GUARD_SWITCH_ORDER",
+          "stance": "truth",
+          "truth_line": "控制室東牆那個開關？主管交代過，那個不能動。為什麼，我不知道。"
+        },
+        {
+          "fact": "F_STATION_LAYOUT",
+          "stance": "truth",
+          "truth_line": "帳本掛在大廳北牆，警報就在它東邊。置物櫃在西牆，保安門在東牆，門後面就是控制室。"
+        },
+        {
+          "fact": "F_GUARD_ROUTE",
+          "stance": "truth",
+          "truth_line": "我先巡大廳，兩分鐘左右去看一下控制室。保安門鎖著的話，我就跳過。"
+        },
+        {
+          "fact": "F_ALARM_RESPONSE",
+          "stance": "truth",
+          "truth_line": "警報一響，我會直接去警報面板，處理完之前其他事都先放一邊。"
+        },
+        {
+          "fact": "F_GUARD_EDITED_LEDGER",
+          "stance": "lie",
+          "lie_line": "帳本跟我發現時一模一樣，沒人動過。",
+          "admit_when": {
+            "clues": [
+              "ledger",
+              "time_mismatch"
+            ]
+          },
+          "truth_line": "……好吧。主管要我在早班人員到之前，把帳本上的事件時間改成 23:37，說要讓事情看起來晚一點才發生。我沒問為什麼。"
+        },
+        {
+          "fact": "F_KILLER_PAST",
+          "stance": "withhold",
+          "withhold_line": "月台上的事，我不想說。",
+          "admit_when": {
+            "clues": [
+              "suspect_man",
+              "time_mismatch"
+            ]
+          },
+          "truth_line": "那個男人……去年那班車出事，他太太在車上。我改了帳本，沒臉見他。"
+        }
+      ]
+    },
+    {
+      "id": "visitor",
+      "name": "陳先生",
+      "role": "訪客",
+      "background": "自稱在等車。其實是被調走的前技術員，回來拿他偷偷留在置物櫃裡的東西。他知道備援電源被停用，很怕出事，但也怕被牽連。",
+      "personality": [
+        "緊張",
+        "閃爍其詞",
+        "有禮貌"
+      ],
+      "knows": [
+        {
+          "fact": "F_STATION_LAYOUT",
+          "stance": "truth",
+          "truth_line": "帳本在大廳北牆，置物櫃在西牆，保安門在東牆，門後是控制室。這些我來過幾次，大概都記得。"
+        },
+        {
+          "fact": "F_BACKUP_DISABLED",
+          "stance": "withhold",
+          "withhold_line": "那件事……我不想談。談了，會有人受傷。",
+          "admit_when": {
+            "clues": [
+              "order_sheet"
+            ]
+          },
+          "truth_line": "三週前主管下令停用控制室的備援電源，還不准登記。我偷偷留下那張指令單，就是怕出事。要擋下起火，就去控制室東牆，把備援開關接回去。"
+        },
+        {
+          "fact": "F_LOCKER_PHOTO",
+          "stance": "withhold",
+          "withhold_line": "裡面放了什麼，我不想談。",
+          "admit_when": {
+            "clues": [
+              "torn_photo"
+            ]
+          },
+          "truth_line": "那是站裡以前同事的老合影。你長得很像裡面的某個人，我也覺得奇怪，但我真的不知道原因。"
+        },
+        {
+          "fact": "F_VISITOR_LOCKER_CODE",
+          "stance": "lie",
+          "lie_line": "置物櫃？我對置物櫃一無所知。",
+          "admit_when": {
+            "clues": [
+              "locker_code"
+            ]
+          },
+          "truth_line": "你看到了。對，4-7-1 能打開它，那是我的置物櫃。拜託別聲張。"
+        },
+        {
+          "fact": "F_VISITOR_IDENTITY",
+          "stance": "lie",
+          "lie_line": "我只是在等車，沒別的。",
+          "admit_when": {
+            "clues": [
+              "order_sheet"
+            ]
+          },
+          "truth_line": "我以前是這裡的技術員，被調走了。我回來，是為了拿回那張指令單。"
+        },
+        {
+          "fact": "F_BOMB_HOW",
+          "stance": "withhold",
+          "withhold_line": "那種東西我不想碰，也不想談。",
+          "admit_when": {
+            "clues": [
+              "bomb_seen"
+            ]
+          },
+          "truth_line": "計時器接雷管的那種，剪斷紅線就會停。要剪得動，得用控制室工具箱裡的剪線鉗。"
+        }
+      ]
+    },
+    {
+      "id": "killer",
+      "name": "男乘客",
+      "role": "乘客",
+      "background": "一年前列車起火，他的妻子在車上。他認為車站掩蓋了真相，帶著炸彈和刀來讓所有人記得 23:17。表面冷靜，話很少。",
+      "personality": [
+        "冷靜",
+        "壓抑",
+        "話少"
+      ],
+      "knows": [
+        {
+          "fact": "F_KILLER_SURRENDER",
+          "stance": "withhold",
+          "withhold_line": "你以為幾句話就能讓我停手？",
+          "admit_when": {
+            "clues": [],
+            "core": "surrender_ready"
+          },
+          "truth_line": "……你說得對。我太太要的是有人負責，不是再多一個人流血。（他把引爆器和刀都放在地上）"
+        },
+        {
+          "fact": "F_KILLER_IDENTITY",
+          "stance": "lie",
+          "lie_line": "我只是個等車的乘客。",
+          "admit_when": {
+            "clues": [
+              "bomb_seen"
+            ]
+          },
+          "truth_line": "我姓方。你已經看過背包了，不用再問我是誰。"
+        },
+        {
+          "fact": "F_KILLER_BAG",
+          "stance": "lie",
+          "lie_line": "裡面只是換洗衣物，沒什麼好看的。",
+          "admit_when": {
+            "clues": [
+              "bomb_seen"
+            ]
+          },
+          "truth_line": "……你看過了。對，那是炸彈。我不會讓這班車平安開走。"
+        },
+        {
+          "fact": "F_KILLER_KNIFE",
+          "stance": "lie",
+          "lie_line": "我身上什麼都沒有。",
+          "admit_when": {
+            "clues": [
+              "knife_seen"
+            ]
+          },
+          "truth_line": "炸彈沒了，我還有這把刀。今晚一定要有人記得這個時間。"
+        },
+        {
+          "fact": "F_KILLER_MOTIVE",
+          "stance": "withhold",
+          "withhold_line": "這不關你的事。",
+          "admit_when": {
+            "clues": [
+              "suspect_man",
+              "order_sheet"
+            ]
+          },
+          "truth_line": "去年這班車起火，我太太在車上。他們說是意外，可是備援電源是被人關掉的，帳本也被改了。沒有人負責，我只好自己來。"
+        },
+        {
+          "fact": "F_KILLER_INNOCENTS",
+          "stance": "truth",
+          "truth_line": "……我知道他們沒有錯。可是從來沒有人對我太太公平過。"
+        },
+        {
+          "fact": "F_KILLER_ORDER",
+          "stance": "withhold",
+          "withhold_line": "你拿什麼證明？",
+          "admit_when": {
+            "clues": [
+              "order_sheet"
+            ]
+          },
+          "truth_line": "……所以那張指令單是真的。他們早就知道備援關了會出事。"
+        },
+        {
+          "fact": "F_KILLER_GUARD_ADMITTED",
+          "stance": "withhold",
+          "withhold_line": "誰會承認這種事？",
+          "admit_when": {
+            "clues": [],
+            "core": "guard_admitted"
+          },
+          "truth_line": "連改帳本的人都承認了……他真的說了實話？"
+        }
+      ]
+    },
+    {
+      "id": "p0",
+      "name": "林小姐",
+      "role": "乘客",
+      "background": "趕著回家的上班族。",
+      "personality": [
+        "普通乘客"
+      ],
+      "knows": []
+    },
+    {
+      "id": "p1",
+      "name": "黃先生",
+      "role": "乘客",
+      "background": "剛下班的人，話不多。",
+      "personality": [
+        "普通乘客"
+      ],
+      "knows": []
+    },
+    {
+      "id": "p2",
+      "name": "王太太",
+      "role": "乘客",
+      "background": "帶著大包小包等車的婦人。",
+      "personality": [
+        "普通乘客"
+      ],
+      "knows": []
+    },
+    {
+      "id": "p3",
+      "name": "老李",
+      "role": "維修工",
+      "background": "工具袋不離身，做了二十年設備維修。謹慎，不輕易信任陌生人。",
+      "personality": [
+        "普通乘客"
+      ],
+      "knows": [
+        {
+          "fact": "F_HELP_TOOLS",
+          "stance": "withhold",
+          "withhold_line": "我只是個等車的，哪能隨便借工具給陌生人。",
+          "admit_when": {
+            "clues": [
+              "bomb_seen"
+            ]
+          },
+          "truth_line": "炸彈？……我是做維修的，剪線鉗我有。拿去，小心點。"
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "name": "阿強",
+      "role": "健身教練",
+      "background": "身材壯碩，熱心。",
+      "personality": [
+        "普通乘客"
+      ],
+      "knows": [
+        {
+          "fact": "F_HELP_RESTRAIN",
+          "stance": "withhold",
+          "withhold_line": "要我幫什麼忙？我只是在等車。",
+          "admit_when": {
+            "clues": [
+              "bomb_seen"
+            ]
+          },
+          "truth_line": "有人要殺人？好，我練過。那傢伙真的拿刀出來，我替你擋。"
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "name": "小雅",
+      "role": "上班族",
+      "background": "機靈，膽子不小。",
+      "personality": [
+        "普通乘客"
+      ],
+      "knows": [
+        {
+          "fact": "F_HELP_DISTRACT",
+          "stance": "withhold",
+          "withhold_line": "你想幹嘛？我又不認識你。",
+          "admit_when": {
+            "clues": [
+              "suspect_man"
+            ]
+          },
+          "truth_line": "你說長椅旁那個人？好，我過去纏住他，你快點。"
+        }
+      ]
+    }
+  ]
+}

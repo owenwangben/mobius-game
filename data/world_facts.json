@@ -1,0 +1,349 @@
+{
+  "facts": [
+    {
+      "id": "F_INCIDENT_TIME",
+      "statement": "起火發生在 23:17，不是帳本寫的 23:37。",
+      "topics": [
+        "起火",
+        "事故",
+        "幾點",
+        "什麼時候",
+        "fire"
+      ]
+    },
+    {
+      "id": "F_BACKUP_DISABLED",
+      "statement": "控制室的備援電源三週前被主管下令停用，且沒有登記。",
+      "topics": [
+        "備援",
+        "停用",
+        "指令單",
+        "主管",
+        "電源",
+        "開關",
+        "backup"
+      ]
+    },
+    {
+      "id": "F_GUARD_SWITCH_ORDER",
+      "statement": "主管交代警衛不准任何人碰控制室的備援開關，但沒說原因。",
+      "topics": [
+        "開關",
+        "備援",
+        "電源",
+        "不能動",
+        "switch",
+        "backup",
+        "power"
+      ]
+    },
+    {
+      "id": "F_GUARD_IDENTITY",
+      "statement": "警衛叫老吳，在這個車站值夜班十一年了。",
+      "topics": [
+        "你是誰",
+        "你到底是誰",
+        "什麼人",
+        "身分",
+        "你的名字",
+        "你叫什麼",
+        "你是做什麼的",
+        "你的工作",
+        "who are you",
+        "your name"
+      ]
+    },
+    {
+      "id": "F_STATION_LAYOUT",
+      "statement": "帳本在大廳北牆，警報在帳本東邊，置物櫃在西牆，保安門在東牆，門後是控制室。",
+      "topics": [
+        "在哪",
+        "哪裡",
+        "哪邊",
+        "位置",
+        "怎麼走",
+        "在什麼地方",
+        "where"
+      ]
+    },
+    {
+      "id": "F_LEDGER_EDITED",
+      "statement": "帳本上的事件時間（23:37）是事後被改過的。",
+      "topics": [
+        "帳本",
+        "登記簿",
+        "紀錄",
+        "墨水",
+        "23:17",
+        "修改",
+        "改過",
+        "ledger",
+        "record",
+        "ink"
+      ]
+    },
+    {
+      "id": "F_GUARD_EDITED_LEDGER",
+      "statement": "警衛依主管的指示，把帳本上的事件時間改成 23:37。",
+      "topics": [
+        "誰改",
+        "誰寫",
+        "誰動",
+        "帳本",
+        "墨水",
+        "23:17",
+        "23:37",
+        "事件時間",
+        "who changed",
+        "who edited",
+        "ledger"
+      ]
+    },
+    {
+      "id": "F_GUARD_ROUTE",
+      "statement": "警衛在大廳巡邏，剩餘 2:00 到 1:20 之間，只有保安門解鎖才會進控制室。",
+      "topics": [
+        "巡邏",
+        "路線",
+        "值班",
+        "控制室",
+        "你去哪",
+        "patrol",
+        "route",
+        "rounds"
+      ]
+    },
+    {
+      "id": "F_ALARM_RESPONSE",
+      "statement": "警報響起時，警衛會去警報面板待 30 秒。",
+      "topics": [
+        "警報",
+        "警鈴",
+        "緊急",
+        "alarm",
+        "siren"
+      ]
+    },
+    {
+      "id": "F_VISITOR_LOCKER_CODE",
+      "statement": "訪客用密碼 4-7-1 打開置物櫃。",
+      "topics": [
+        "置物櫃",
+        "密碼",
+        "鍵盤",
+        "4-7-1",
+        "locker",
+        "code",
+        "keypad"
+      ]
+    },
+    {
+      "id": "F_LOCKER_PHOTO",
+      "statement": "置物櫃裡有一張撕破的舊合影，裡面有個人長得有點像玩家。",
+      "topics": [
+        "照片",
+        "相片",
+        "合影",
+        "photo",
+        "picture"
+      ]
+    },
+    {
+      "id": "F_VISITOR_IDENTITY",
+      "statement": "訪客是被調走的前技術員，早在事件發生前就在車站裡了。",
+      "topics": [
+        "你是誰",
+        "你到底是誰",
+        "什麼人",
+        "身分",
+        "為什麼在這",
+        "在做什麼",
+        "等車",
+        "火車",
+        "名字",
+        "訪客",
+        "who are you",
+        "why are you here",
+        "waiting",
+        "train"
+      ]
+    },
+    {
+      "id": "F_KILLER_IDENTITY",
+      "statement": "月台上的男人姓方，是來報復的。",
+      "topics": [
+        "你是誰",
+        "你到底是誰",
+        "名字",
+        "姓",
+        "身分",
+        "等車",
+        "who are you",
+        "your name"
+      ]
+    },
+    {
+      "id": "F_KILLER_BAG",
+      "statement": "他的背包裡是炸彈。",
+      "topics": [
+        "背包",
+        "包包",
+        "袋子",
+        "裡面",
+        "炸彈",
+        "bag",
+        "bomb"
+      ]
+    },
+    {
+      "id": "F_KILLER_KNIFE",
+      "statement": "他身上帶著一把刀。",
+      "topics": [
+        "有刀",
+        "帶刀",
+        "持刀",
+        "那把刀",
+        "刀子",
+        "武器",
+        "knife",
+        "weapon"
+      ]
+    },
+    {
+      "id": "F_KILLER_MOTIVE",
+      "statement": "他的妻子死在一年前的列車起火，他認為車站掩蓋了真相。",
+      "topics": [
+        "為什麼",
+        "動機",
+        "目的",
+        "想做什麼",
+        "要做什麼",
+        "幹嘛",
+        "why",
+        "motive"
+      ]
+    },
+    {
+      "id": "F_KILLER_SURRENDER",
+      "statement": "在證據面前，他願意放下刀。",
+      "topics": [
+        "放下",
+        "投降",
+        "自首",
+        "停手",
+        "住手",
+        "別這樣",
+        "放手",
+        "drop",
+        "surrender"
+      ]
+    },
+    {
+      "id": "F_KILLER_PAST",
+      "statement": "老吳認得那個男人：他的妻子是一年前那班車的乘客。",
+      "topics": [
+        "那個男人",
+        "背包男",
+        "男子",
+        "他是誰",
+        "認識他",
+        "認得",
+        "去年",
+        "一年前",
+        "事故",
+        "受害者",
+        "那班車"
+      ]
+    },
+    {
+      "id": "F_BOMB_HOW",
+      "statement": "那種計時炸彈剪斷紅線就會停，工具箱在控制室。",
+      "topics": [
+        "炸彈",
+        "怎麼拆",
+        "拆除",
+        "拆",
+        "剪線",
+        "工具",
+        "bomb",
+        "defuse"
+      ]
+    },
+    {
+      "id": "F_KILLER_INNOCENTS",
+      "statement": "他知道車上的乘客沒有錯。",
+      "topics": [
+        "無辜",
+        "乘客",
+        "孩子",
+        "別人",
+        "他們沒有錯",
+        "沒有錯",
+        "傷害"
+      ]
+    },
+    {
+      "id": "F_KILLER_ORDER",
+      "statement": "備援電源被停用的指令單是真的。",
+      "topics": [
+        "指令單",
+        "備援",
+        "停用",
+        "電源",
+        "主管"
+      ]
+    },
+    {
+      "id": "F_KILLER_GUARD_ADMITTED",
+      "statement": "改帳本的警衛已經承認了。",
+      "topics": [
+        "老吳",
+        "警衛",
+        "承認",
+        "帳本",
+        "改過",
+        "23:37",
+        "他說"
+      ]
+    },
+    {
+      "id": "F_HELP_TOOLS",
+      "statement": "維修工願意借出剪線鉗。",
+      "topics": [
+        "幫忙",
+        "幫我",
+        "協助",
+        "一起",
+        "拜託",
+        "幫",
+        "help"
+      ]
+    },
+    {
+      "id": "F_HELP_RESTRAIN",
+      "statement": "壯碩的乘客願意在他持刀時出手。",
+      "topics": [
+        "幫忙",
+        "幫我",
+        "協助",
+        "一起",
+        "拜託",
+        "幫",
+        "help"
+      ]
+    },
+    {
+      "id": "F_HELP_DISTRACT",
+      "statement": "上班族願意把那個人引開。",
+      "topics": [
+        "幫忙",
+        "幫我",
+        "協助",
+        "一起",
+        "拜託",
+        "幫",
+        "help"
+      ]
+    }
+  ]
+}

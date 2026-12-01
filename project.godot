@@ -1,0 +1,39 @@
+; Engine configuration file.
+config_version=5
+
+[application]
+
+config/name="23:17"
+config/icon="res://icon.svg"
+config/description="第一人稱 3D 時間循環懸疑解謎：23:17"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[autoload]
+
+GameState="*res://scripts/core/game_state.gd"
+World="*res://scripts/core/world_state.gd"
+Clues="*res://scripts/core/clue_manager.gd"
+TimeLoop="*res://scripts/core/time_loop.gd"
+Events="*res://scripts/core/events.gd"
+Controls="*res://scripts/core/input_controller.gd"
+Sfx="*res://scripts/core/sfx.gd"
+Knowledge="*res://scripts/core/knowledge.gd"
+Investigator="*res://scripts/ai/investigator.gd"
+Threat="*res://scripts/core/threat.gd"
+SaveGame="*res://scripts/core/save_game.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=0
+window/ime/enabled=true
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true

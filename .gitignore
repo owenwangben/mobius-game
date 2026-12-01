@@ -1,0 +1,27 @@
+# Godot 4
+.godot/
+*.translation
+export_credentials.cfg
+
+# 本機工具（Godot、JDK、Android SDK、轉檔工具）
+tools/
+
+# 輸出檔
+build/
+dist/
+*.apk
+*.aab
+*.exe
+*.pck
+
+# 簽章金鑰與密碼
+*.keystore
+*.jks
+*credentials*.txt
+
+# 環境變數與編輯器
+.env
+.env.*
+.vscode/
+.idea/
+Thumbs.db
