@@ -81,6 +81,8 @@ func _run() -> void:
 	await _test_llm()
 	await _test_llm_phase2()
 	await _test_rate_limit_retry()
+	print("== backend proxy (mobius-game-api) ==")
+	await _test_proxy()
 	print("== scene: player, collision, interaction ==")
 	await _test_scene()
 	print("\n%d passed, %d failed" % [_passed, _failed])
@@ -1220,6 +1222,80 @@ func _test_rate_limit_retry() -> void:
 	iv.service = original
 	guard.free()
 	OS.kill(pid)
+
+
+## The game's own backend proxy. Provider selection and "proxy down" need no server.
+## The live part needs a running proxy (`docker compose up` in mobius-game-api) and
+## TLS_PROXY_TEST_URL, e.g. http://127.0.0.1:8080; its fake-llm answers "[fake] <say>".
+func _test_proxy() -> void:
+	var Proxy: GDScript = load("res://scripts/ai/proxy_narrative.gd")
+	var token_path := "user://test_proxy_device.json"
+	var saved_env := OS.get_environment("TLS_PROXY_URL")
+
+	OS.set_environment("TLS_PROXY_URL", "http://127.0.0.1:1")
+	check("a configured proxy URL selects the proxy provider", iv._make_service().get_script() == Proxy)
+	OS.unset_environment("TLS_PROXY_URL")
+	check("without a proxy URL the proxy provider is not used", iv._make_service().get_script() != Proxy)
+	if saved_env != "":
+		OS.set_environment("TLS_PROXY_URL", saved_env)
+
+	_fresh()
+	iv.reset_all()
+	_near_world()
+	var guard := _make_npc("guard", NpcActor.GUARD_POST, 1.6)
+	tl.advance(1.0)
+	wd.player_pos = guard.position + Vector3(1, 0.9, 0)
+	var original: RefCounted = iv.service
+	_remove_user_file(token_path)
+
+	var down: RefCounted = Proxy.new(root, {"url": "http://127.0.0.1:9", "timeout": 3.0, "token_path": token_path})
+	iv.service = down
+	var t0 := Time.get_ticks_msec()
+	var r: Dictionary = await iv.ask("guard", "你是誰？")
+	var waited := Time.get_ticks_msec() - t0
+	check("proxy down: the offline reply answers and the game does not hang", r["source"] == "offline-fallback" and waited < 4000, "%s after %d ms" % [r["source"], waited])
+	check("proxy down: the reason is kept for the log", down.last_error.begins_with("device registration failed"), down.last_error)
+
+	var base := OS.get_environment("TLS_PROXY_TEST_URL").strip_edges().trim_suffix("/")
+	if base == "":
+		print("  SKIP  live proxy tests (set TLS_PROXY_TEST_URL; not counted as passed)")
+		iv.service = original
+		guard.free()
+		return
+
+	var live: RefCounted = Proxy.new(root, {"url": base, "timeout": 15.0, "token_path": token_path})
+	iv.service = live
+	r = await iv.ask("guard", "你是誰？")
+	check("live proxy: the NPC answers through the proxy", r["source"] == "provider" and "[fake]" in r["text"], "%s / %s / %s" % [r["source"], r["text"], live.last_error])
+	var saved: Variant = JSON.parse_string(FileAccess.get_file_as_string(token_path))
+	check("live proxy: the device token is kept in user:// and tied to this proxy",
+		saved is Dictionary and String(saved.get("token", "")).begins_with("mbx_") and saved.get("url", "") == base)
+
+	r = await iv.ask("guard", "你是誰？[fake:badfact]")
+	check("live proxy: a reply the proxy rejects falls back to the offline answer", r["source"] == "offline-fallback" and live.last_error.begins_with("HTTP 502"), live.last_error)
+
+	wd.player_pos = Vector3(10.5, 0.9, -4.5)
+	r = await iv.ask("investigate", "把備援接回去")
+	check("live proxy: free investigation goes through the proxy too", r["source"] == "provider", "%s / %s" % [r["source"], live.last_error])
+
+	# The proxy forgot this device (e.g. its database was reset): register again, once.
+	var f := FileAccess.open(token_path, FileAccess.WRITE)
+	f.store_string(JSON.stringify({"url": base, "device_id": "dev_gone", "token": "mbx_unknown"}))
+	f.close()
+	var stale: RefCounted = Proxy.new(root, {"url": base, "timeout": 15.0, "token_path": token_path})
+	iv.service = stale
+	wd.player_pos = guard.position + Vector3(1, 0.9, 0)
+	r = await iv.ask("guard", "你是誰？")
+	check("live proxy: an unknown token is replaced by registering again", r["source"] == "provider" and not ("mbx_unknown" in FileAccess.get_file_as_string(token_path)), stale.last_error)
+
+	iv.service = original
+	guard.free()
+	_remove_user_file(token_path)
+
+
+func _remove_user_file(path: String) -> void:
+	if FileAccess.file_exists(path):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 
 
 # =====================================================================================

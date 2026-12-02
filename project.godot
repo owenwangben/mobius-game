@@ -32,6 +32,10 @@ window/stretch/aspect="expand"
 window/handheld/orientation=0
 window/ime/enabled=true
 
+[mobius]
+
+ai/proxy_url=""
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"

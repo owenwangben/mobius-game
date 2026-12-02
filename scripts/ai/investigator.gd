@@ -8,6 +8,7 @@ const ContextBuilder := preload("res://scripts/ai/context_builder.gd")
 const ResponseValidator := preload("res://scripts/ai/response_validator.gd")
 const ActionExecutor := preload("res://scripts/ai/action_executor.gd")
 const LlmNarrative := preload("res://scripts/ai/llm_narrative.gd")
+const ProxyNarrative := preload("res://scripts/ai/proxy_narrative.gd")
 
 const MAX_CALLS_PER_LOOP := 30
 
@@ -162,9 +163,16 @@ func _record(ctx: Dictionary, resp: Dictionary, hit: Dictionary) -> void:
 				statements.append({"npc": ctx["npc"]["name"], "fact": fact, "text": e["say"], "kind": kind, "loop": GameState.loop_count})
 
 
-## Offline rules unless an LLM is configured through environment variables.
-## Never on phones: no keys may live in (or be reachable from) the APK.
+## Picks the narrative provider:
+## 1. Our own proxy, when a proxy URL is configured. Allowed on every platform,
+##    phones included: the vendor key stays on the server.
+## 2. A vendor called directly with a key from environment variables: desktop
+##    development only. Never on phones: no keys may live in (or be reachable from) the APK.
+## 3. Otherwise the offline rules.
 func _make_service() -> RefCounted:
+	var proxy := ProxyNarrative.config()
+	if not proxy.is_empty():
+		return ProxyNarrative.new(self, proxy)
 	if OS.has_feature("mobile"):
 		return OfflineNarrative.new()
 	var cfg := LlmNarrative.config_from_env()
