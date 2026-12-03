@@ -61,6 +61,18 @@ $env:TLS_PROXY_TEST_URL = "http://127.0.0.1:8080"
 | live proxy: free investigation goes through the proxy too | 自由調查也經過代理 |
 | live proxy: an unknown token is replaced … | 代理不認得 token（例如資料庫重建）時自動重新註冊一次 |
 
+## 接真的 AI（2026-12-03）
+
+代理上游改成 Groq（`openai/gpt-oss-120b`）後，用遊戲自己的 `ContextBuilder`（真實 NPC 資料）＋ `ProxyNarrative` ＋ `ResponseValidator` 實測，5 句都通過驗證：
+
+| 對象 | 玩家 | 回答 | 引用 |
+|---|---|---|---|
+| guard | 你昨晚 23:17 在哪裡？ | 我不清楚。 | — |
+| guard | 帳本是誰改的？ | 帳本跟我發現時一模一樣，沒人動過。 | `F_GUARD_EDITED_LEDGER`（設定為謊言） |
+| visitor | 你為什麼會在這個車站？ | 我只是在等車，沒別的。 | `F_VISITOR_IDENTITY` |
+| killer | 你包包裡裝了什麼？ | 裡面只是換洗衣物，沒什麼好看的。 | `F_KILLER_BAG` |
+| investigate | 帳本在哪？ | （無文字） | intent `locate ledger` |
+
 ## 尚未驗證／尚未做
 
 - **沒有實際開視窗玩過**：上面的測試是 headless，走的是 `Investigator.ask` 完整流程（含驗證、離線退回），但沒有人用滑鼠鍵盤在遊戲畫面裡對話過。
